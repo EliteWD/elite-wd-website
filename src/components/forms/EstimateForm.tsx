@@ -4,7 +4,8 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import type { Dictionary } from "@/content/dictionaries/en";
 import { href, type Locale } from "@/lib/i18n";
-import { Button } from "@/components/ui/Button";
+import { Button, ButtonLink } from "@/components/ui/Button";
+import { site } from "@/content/site";
 import { track } from "@/lib/metaPixel";
 import { getAttribution } from "@/lib/attribution";
 import styles from "./EstimateForm.module.css";
@@ -16,6 +17,8 @@ type Props = {
   endpoint: string;
   phone: string;
   phoneHref: string;
+  /** Hearth "See my options" button shown after a successful request. */
+  financingCta: { label: string; newTab: string };
 };
 
 type Field = "name" | "phone" | "email" | "city" | "project" | "propertyType" | "timeline";
@@ -37,7 +40,7 @@ function validate(data: FormData): Partial<Record<Field, true>> {
   return errors;
 }
 
-export function EstimateForm({ lang, t, cities, endpoint, phone, phoneHref }: Props) {
+export function EstimateForm({ lang, t, cities, endpoint, phone, phoneHref, financingCta }: Props) {
   const [errors, setErrors] = useState<Partial<Record<Field, true>>>({});
   const [status, setStatus] = useState<Status>("idle");
   const formRef = useRef<HTMLFormElement>(null);
@@ -135,10 +138,16 @@ export function EstimateForm({ lang, t, cities, endpoint, phone, phoneHref }: Pr
   );
 
   if (status === "success") {
+    // No Pixel event on the Hearth link: Lead was already sent for this request.
     return (
-      <p className={styles.status} role="status">
-        {t.success}
-      </p>
+      <div className={styles.status} role="status">
+        <p>{t.success}</p>
+        <p className={styles.successFinancing}>{t.successFinancing}</p>
+        <ButtonLink href={site.financing.applyUrl} target="_blank" rel="noopener">
+          {financingCta.label}
+          <span className="visually-hidden"> {financingCta.newTab}</span>
+        </ButtonLink>
+      </div>
     );
   }
 
@@ -247,6 +256,19 @@ export function EstimateForm({ lang, t, cities, endpoint, phone, phoneHref }: Pr
       {choice("project", t.project, t.projectOptions)}
       {choice("propertyType", t.propertyType, t.propertyTypeOptions)}
       {choice("timeline", t.timeline, t.timelineOptions)}
+
+      {/* Optional: GoHighLevel turns "Sí"/"Tal vez" into the interes-financiamiento tag. */}
+      <fieldset className={`${styles.segmented} ${styles.full}`}>
+        <legend className={styles.label}>
+          {t.financing} <span className={styles.optional}>{t.optional}</span>
+        </legend>
+        {Object.entries(t.financingOptions).map(([value, text]) => (
+          <label key={value} className={styles.segment}>
+            <input type="radio" name="financingInterest" value={value} />
+            <span>{text}</span>
+          </label>
+        ))}
+      </fieldset>
 
       <div className={`${styles.field} ${styles.full}`}>
         <label htmlFor="message" className={styles.label}>{t.message}</label>

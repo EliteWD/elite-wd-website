@@ -11,6 +11,7 @@ export const routes = {
   windows: "impact-windows",
   doors: "impact-doors",
   areas: "service-areas",
+  financing: "financing",
   about: "about",
   contact: "contact",
   privacy: "privacy",

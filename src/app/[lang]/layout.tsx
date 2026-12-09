@@ -7,6 +7,7 @@ import { hasLocale, htmlLang, locales } from "@/lib/i18n";
 import { localBusinessJsonLd } from "@/lib/seo";
 import { GlobalNav } from "@/components/layout/GlobalNav";
 import { Footer } from "@/components/layout/Footer";
+import { AnnouncementStrip } from "@/components/layout/AnnouncementStrip";
 import { MobileActionBar } from "@/components/layout/MobileActionBar";
 import { RevealObserver } from "@/components/interactive/RevealObserver";
 import { MetaPixelEvents } from "@/components/analytics/MetaPixel";
@@ -72,7 +73,10 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
           {dict.common.skipToContent}
         </a>
         <GlobalNav lang={lang} common={dict.common} />
-        <main id="main">{children}</main>
+        <main id="main">
+          <AnnouncementStrip lang={lang} text={dict.common.announcement} />
+          {children}
+        </main>
         <Footer lang={lang} common={dict.common} />
         <MobileActionBar lang={lang} common={dict.common} />
         <RevealObserver />

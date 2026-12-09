@@ -8,6 +8,7 @@ export const en = {
       home: "Home",
       windows: "Impact Windows",
       doors: "Impact Doors",
+      financing: "Financing",
       areas: "Service Areas",
       about: "About",
       contact: "Contact",
@@ -25,10 +26,12 @@ export const en = {
       learnMore: "Learn more",
       explore: "Explore",
       viewAll: "View all",
+      payments: "See monthly payments",
+      financingOptions: "See my options",
     },
     announcement: {
-      text: "Hurricane season runs June 1 – November 30.",
-      link: estimateCta,
+      text: "Financing available —",
+      link: "see your options in 2 minutes",
     },
     footer: {
       tagline: "Impact windows and doors, installed across Southwest Florida.",
@@ -74,6 +77,11 @@ export const en = {
       title: "Free Estimate",
       description:
         "Request a free in-home estimate for impact windows and doors anywhere in Southwest Florida.",
+    },
+    financing: {
+      title: "Financing",
+      description:
+        "Pay for your impact windows and doors month by month with Hearth: one application, 15+ lenders, projects from $1,000 to $250,000. Checking your options doesn't affect your credit.",
     },
     privacy: {
       title: "Privacy Policy",
@@ -205,6 +213,14 @@ export const en = {
         {
           q: "Will I still need hurricane shutters?",
           a: "No. Properly installed impact-rated windows and doors provide the opening protection on their own, so shutters are no longer required on those openings.",
+        },
+        {
+          q: "Do you offer financing?",
+          a: "Yes, through our partner Hearth: one application connects you with 15+ lenders, for projects from $1,000 to $250,000 and credit scores from 550. Financing is subject to credit approval; Hearth is not a lender, and rates and terms vary.",
+        },
+        {
+          q: "Will checking my options affect my credit?",
+          a: "No. Pre-qualifying takes about 2 minutes and is a soft credit inquiry, so it doesn't affect your credit score.",
         },
       ],
     },
@@ -361,6 +377,88 @@ export const en = {
     },
   },
 
+  financing: {
+    hero: {
+      label: "Financing",
+      title: "Protect your home today.\nPay for it month by month.",
+      subtitle:
+        "You no longer have to pay for the whole project at once. See your financing options in 2 minutes, from your phone, without affecting your credit.",
+    },
+    stats: [
+      { stat: "$250K", label: "projects from $1,000 up to $250,000" },
+      { stat: "550", label: "credit scores considered from 550" },
+      { stat: "2 min", label: "to see your options" },
+      { stat: "15+", label: "lenders, one application" },
+    ],
+    options: {
+      title: "Three ways to pay.",
+      body: "We offer all three. Based on your credit and your project, we help you choose the one that suits you best.",
+      items: [
+        { name: "Personal loan", body: "Fixed monthly payments. Your home isn't used as collateral, and there's no penalty for paying early." },
+        { name: "0% interest credit card", body: "For customers who qualify: a promotional period with no interest." },
+        { name: "Home-secured loan", body: "For larger projects, using your home's equity (HELOC)." },
+      ],
+    },
+    calculator: {
+      title: "Estimate your monthly payment.",
+      body: "Hearth's calculator shows example payments only. Your actual rate and payment depend on your credit and the lender's approval.",
+      frameTitle: "Monthly payment calculator",
+    },
+    steps: {
+      title: "How it works.",
+      items: [
+        { title: "Fill in your details", body: "Tap “See my options” and complete Hearth's short form from your phone." },
+        { title: "See your offers in minutes", body: "Pre-qualifying is a soft credit inquiry: it doesn't affect your credit score." },
+        { title: "Choose yours", body: "Pick the offer that works for you and we reserve your installation date." },
+      ],
+    },
+    benefits: {
+      title: "Why not wait?",
+      items: [
+        { stat: "30 days", label: "Your price, locked", body: "Your price is frozen for 30 days." },
+        { stat: "No penalty", label: "Pay early anytime", body: "There's no penalty for paying off your loan early." },
+        { stat: "1–5 days", label: "Fast funding", body: "Approved funds are typically available in 1 to 5 business days." },
+      ],
+    },
+    faq: {
+      title: "Financing questions.",
+      items: [
+        {
+          q: "Will checking my options affect my credit?",
+          a: "No. Pre-qualifying is a soft credit inquiry, so it doesn't affect your credit score.",
+        },
+        {
+          q: "Who lends the money?",
+          a: "Hearth connects you with 15+ lending partners with a single application; the lender makes the approval decision. Hearth is not a lender, and Elite W&D Installers LLC does not make loans.",
+        },
+        {
+          q: "Is there a penalty for paying early?",
+          a: "No. There's no prepayment penalty.",
+        },
+        {
+          q: "What credit score do I need?",
+          a: "Hearth's lenders consider credit scores from 550. Your options and rate depend on your credit and the lender.",
+        },
+        {
+          q: "What are the rates?",
+          a: "Rates start at 7.9% APR for qualified customers. Your actual rate depends on your credit and the lender.",
+        },
+        {
+          q: "How fast are funds available?",
+          a: "Once you're approved and accept an offer, funds are typically available in 1 to 5 business days.",
+        },
+      ],
+    },
+    cta: {
+      title: "Ready to see your options?",
+      body: "It takes about 2 minutes and doesn't affect your credit.",
+    },
+    legal:
+      "Financing is subject to credit approval. Hearth is a technology company, not a lender; it connects homeowners with its lending partners. Rates from 7.9% APR for qualified customers; rates, terms and products vary by credit and lender. Elite W&D Installers LLC does not make loans.",
+    newTab: "(opens Hearth's site in a new tab)",
+    bannerAlt: "Elite W&D Installers is now a Hearth partner: your new windows, monthly payments. See financing options.",
+  },
+
   contact: {
     hero: {
       label: "Free Estimate",
@@ -406,6 +504,14 @@ export const en = {
       submit: "Request my estimate",
       sending: "Sending…",
       success: "Thank you. We received your request and will contact you shortly.",
+      successFinancing: "While we get in touch, see your payment options:",
+      financing: "Interested in paying in monthly installments?",
+      financingOptions: {
+        yes: "Yes",
+        no: "No",
+        maybe: "Maybe",
+      },
+      optional: "(optional)",
       notConnected: "Online requests are almost ready. For now, please call us and we'll schedule your estimate right away:",
       error: "Something went wrong. Please try again or call us:",
       errors: {
@@ -429,14 +535,14 @@ export const en = {
   privacy: {
     label: "Legal",
     title: "Privacy Policy",
-    updated: "Last updated: October 17, 2026",
+    updated: "Last updated: December 8, 2026",
     intro:
       "This policy explains what information Elite W&D Installers LLC (\"we\", \"us\") collects when you visit elitewdi.com or contact us, how we use it, and the choices you have.",
     sections: [
       {
         title: "Information we collect",
         body: [
-          "Information you give us: when you request an estimate or contact us, we collect your name, phone number, email address, city, project details (project type, property type, timeline, approximate number of openings) and any message you include.",
+          "Information you give us: when you request an estimate or contact us, we collect your name, phone number, email address, city, project details (project type, property type, timeline, approximate number of openings), whether you are interested in paying in installments, and any message you include.",
           "Information collected automatically: when you browse the site, we and our partners collect the pages you visit, the buttons you tap (for example, the call button), your browser and device type, IP address and approximate location, using cookies and similar technologies.",
         ],
       },
@@ -467,6 +573,7 @@ export const en = {
         body: [
           "We do not sell your personal information. We share it only with service providers that help us run our business, and only as needed for them to do so:",
           "GoHighLevel, our customer management system, which stores estimate requests and notifies our team. Netlify, which hosts this website. Meta, for the advertising measurement described above.",
+          "Hearth, our financing partner: if you use the payment calculator or the financing link on our site, the information you enter goes directly to Hearth and its lending partners and is governed by Hearth's privacy policy. Elite W&D Installers LLC does not make loans.",
           "We may also disclose information if required by law or to protect our rights, our customers or the public.",
         ],
       },

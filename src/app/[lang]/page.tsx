@@ -6,7 +6,6 @@ import { site, allCities } from "@/content/site";
 import { ProjectPlanner } from "@/components/interactive/ProjectPlanner";
 import { href, type Locale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
-import { AnnouncementStrip } from "@/components/layout/AnnouncementStrip";
 import { ButtonLink } from "@/components/ui/Button";
 import {
   ComparisonPanel,
@@ -39,8 +38,6 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
   return (
     <>
-      <AnnouncementStrip lang={lang} text={common.announcement} />
-
       <MediaHero
         label={home.hero.label}
         title={home.hero.title}
@@ -49,6 +46,9 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         actions={
           <>
             <ButtonLink href={href(lang, "contact")}>{common.cta.estimate}</ButtonLink>
+            <ButtonLink href={href(lang, "financing")} variant="outline">
+              {common.cta.payments}
+            </ButtonLink>
             <ButtonLink href={`tel:${site.contact.phoneHref}`} variant="outline">
               {common.cta.call} {site.contact.phone}
             </ButtonLink>

@@ -232,3 +232,9 @@
     align-self: stretch;
   }
 }
+
+/* Success message: Hearth financing nudge under the thank-you line. */
+.successFinancing {
+  margin: 12px 0 16px;
+  color: var(--color-ash);
+}

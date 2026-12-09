@@ -72,6 +72,18 @@ export const site = {
    */
   formEndpoint: "/api/estimate",
 
+  /**
+   * Customer financing through Hearth (a broker, not a lender — Elite makes no
+   * loans). Public copy must not quote $/month, number of payments or term
+   * (Truth in Lending / Reg Z); the legal line lives in the dictionaries.
+   */
+  financing: {
+    // Elite's Hearth application link (soft-pull pre-qualification).
+    applyUrl: "https://l.gethearth.com/v1/r/c1KJmQnx",
+    // Hearth → Marketing tools → Financing web tools → payment calculator.
+    calculatorUrl: "https://homeowner.gethearth.com/v1/organizations/67448/financing/calculator",
+  },
+
   // Meta Pixel (Events Manager → Data sources). Empty = pixel not loaded.
   metaPixelId: "1583531303036818",
   // Meta Business → Brand safety → Domains → Meta-tag method: the `content` value only.

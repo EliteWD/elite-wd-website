@@ -1,0 +1,30 @@
+.calculatorLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 400px);
+  gap: clamp(32px, 6vw, 90px);
+  align-items: center;
+}
+
+.actions {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+/* ProcessSteps is a 5-column grid; this page has three steps. */
+.threeSteps ol {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+@media (max-width: 833px) {
+  .calculatorLayout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 733px) {
+  .threeSteps ol {
+    grid-template-columns: 1fr;
+  }
+}

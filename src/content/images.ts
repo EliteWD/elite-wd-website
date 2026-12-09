@@ -18,6 +18,8 @@ import multiSlide from "../../public/images/multi-slide.jpg";
 import entryDoor from "../../public/images/entry-door.jpg";
 import livingRoom from "../../public/images/living-room.jpg";
 import consultation from "../../public/images/consultation.jpg";
+import hearthBannerEn from "../../public/images/hearth-banner-en.png";
+import hearthBannerEs from "../../public/images/hearth-banner-es.png";
 import styleSingleHung from "../../public/images/style-single-hung.jpg";
 import styleHorizontalRoller from "../../public/images/style-horizontal-roller.jpg";
 import stylePicture from "../../public/images/style-picture.jpg";
@@ -44,5 +46,8 @@ export const images = {
   aerial,
   frontElevation,
 };
+
+/** Elite × Hearth partner banners (Marca/Hearth Partner), legal line included in the art. */
+export const hearthBanner = { en: hearthBannerEn, es: hearthBannerEs };
 
 export const heroVideo = "/video/hero.mp4";

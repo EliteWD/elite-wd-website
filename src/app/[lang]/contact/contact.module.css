@@ -61,3 +61,7 @@
     position: static;
   }
 }
+
+.banner {
+  margin-top: clamp(48px, 7vw, 90px);
+}

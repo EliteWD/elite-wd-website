@@ -16,6 +16,7 @@ import {
   StageHero,
 } from "@/components/sections/Sections";
 import { images } from "@/content/images";
+import { HearthBanner } from "@/components/financing/Financing";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/impact-doors">): Promise<Metadata> {
   const lang = (await params).lang as Locale;
@@ -24,7 +25,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/impact-doo
 
 export default async function DoorsPage({ params }: PageProps<"/[lang]/impact-doors">) {
   const lang = (await params).lang as Locale;
-  const { doors: t, home, common, alt } = getDictionary(lang);
+  const { doors: t, financing, home, common, alt } = getDictionary(lang);
 
   return (
     <>
@@ -83,6 +84,10 @@ export default async function DoorsPage({ params }: PageProps<"/[lang]/impact-do
       <Section surface="carbon" id="details" labelledBy="details-title">
         <SectionHeader id="details-title" title={t.details.title} />
         <FeatureTiles items={t.details.items} />
+      </Section>
+
+      <Section surface="carbon" tight>
+        <HearthBanner lang={lang} alt={financing.bannerAlt} legal={financing.legal} />
       </Section>
 
       <Section surface="obsidian">

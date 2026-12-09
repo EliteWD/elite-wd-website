@@ -16,6 +16,7 @@ import {
   StageHero,
 } from "@/components/sections/Sections";
 import { images } from "@/content/images";
+import { HearthBanner } from "@/components/financing/Financing";
 import { GlassSimulator } from "@/components/interactive/GlassSimulator";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/impact-windows">): Promise<Metadata> {
@@ -25,7 +26,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/impact-win
 
 export default async function WindowsPage({ params }: PageProps<"/[lang]/impact-windows">) {
   const lang = (await params).lang as Locale;
-  const { windows: t, home, common, alt } = getDictionary(lang);
+  const { windows: t, financing, home, common, alt } = getDictionary(lang);
 
   return (
     <>
@@ -97,6 +98,10 @@ export default async function WindowsPage({ params }: PageProps<"/[lang]/impact-
         <SectionHeader id="frames-title" title={t.frames.title} />
         <OptionGrid items={t.frames.items} columns={2} />
         <Note>{t.frames.note}</Note>
+      </Section>
+
+      <Section surface="obsidian" tight>
+        <HearthBanner lang={lang} alt={financing.bannerAlt} legal={financing.legal} />
       </Section>
 
       <Section surface="carbon">

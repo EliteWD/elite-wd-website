@@ -183,6 +183,14 @@
   }
 }
 
+/* Six links don't fit on one line in Spanish below ~1200px; there the
+   Financing link stays reachable from the site-wide strip and the menu panel. */
+@media (max-width: 1199px) {
+  .wideOnly {
+    display: none;
+  }
+}
+
 @media (min-width: 834px) {
   .panel {
     display: none;

@@ -15,7 +15,7 @@ type Props = {
   common: Dictionary["common"];
 };
 
-const navRoutes = ["windows", "doors", "areas", "about", "contact"] as const satisfies readonly RouteKey[];
+const navRoutes = ["windows", "doors", "financing", "areas", "about", "contact"] as const satisfies readonly RouteKey[];
 /** Routes shown in the menu (legal pages like Privacy live in the footer only). */
 type NavRoute = (typeof navRoutes)[number] | "home";
 
@@ -47,6 +47,7 @@ export function GlobalNav({ lang, common }: Props) {
     home: site.shortName,
     windows: common.nav.windows,
     doors: common.nav.doors,
+    financing: common.nav.financing,
     areas: common.nav.areas,
     about: common.nav.about,
     contact: common.nav.contact,
@@ -64,7 +65,7 @@ export function GlobalNav({ lang, common }: Props) {
 
           <ul className={styles.links}>
             {navRoutes.map((route) => (
-              <li key={route}>
+              <li key={route} className={route === "financing" ? styles.wideOnly : undefined}>
                 <Link
                   href={href(lang, route)}
                   className={styles.link}

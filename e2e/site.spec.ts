@@ -197,7 +197,11 @@ test.describe("estimate form", () => {
     await expect(page.getByRole("radio", { name: "Condominio" })).toBeChecked();
   });
 
-  test("a valid request asks to call while no endpoint is connected", async ({ page }) => {
+  test("a valid request shows the thank-you and the financing button", async ({ page }) => {
+    // Never reach GoHighLevel or Meta from tests: stub the relay and block the Pixel.
+    await page.route("**/api/estimate", (route) => route.fulfill({ json: { ok: true } }));
+    await page.route("**/connect.facebook.net/**", (route) => route.abort());
+    await page.route("**/www.facebook.com/tr**", (route) => route.abort());
     await page.goto("/en/contact");
     await page.getByLabel("Full name").fill("Test Homeowner");
     await page.getByLabel("Phone").fill("2395550100");
@@ -206,8 +210,15 @@ test.describe("estimate form", () => {
     await page.getByRole("radio", { name: "Impact doors" }).check();
     await page.getByRole("radio", { name: "Single-family home in an HOA community" }).check();
     await page.getByRole("radio", { name: "In 1–3 months" }).check();
+    await page.getByRole("radio", { name: "Maybe" }).check();
+    const request = page.waitForRequest("**/api/estimate");
     await page.getByRole("button", { name: "Request my estimate" }).click();
-    // Scope to the form: Next.js also renders a (hidden) route-announcer alert.
-    await expect(page.locator("form").getByRole("alert")).toContainText("please call us");
+    expect((await request).postDataBuffer()?.toString()).toContain("maybe");
+    const status = page.getByRole("status").filter({ hasText: "We received your request" });
+    await expect(status).toBeVisible();
+    await expect(status.getByRole("link", { name: /See my options/ })).toHaveAttribute(
+      "href",
+      "https://l.gethearth.com/v1/r/c1KJmQnx",
+    );
   });
 });

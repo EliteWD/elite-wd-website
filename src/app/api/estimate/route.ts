@@ -88,6 +88,9 @@ export async function POST(request: Request) {
     timeline,
     openings: get("openings"),
     message: get("message"),
+    // Optional "interested in paying in installments?" — "Sí" / "No" / "Tal vez", or "" if skipped.
+    // GoHighLevel tags "Sí" and "Tal vez" as interes-financiamiento.
+    financing_interest: label(form.financingOptions, get("financingInterest")) ?? "",
     language: get("language") === "es" ? "Español" : "English",
     // Only "yes" contacts may receive automated texts (A2P 10DLC opt-in).
     sms_consent: get("smsConsent") === "yes" ? "yes" : "no",

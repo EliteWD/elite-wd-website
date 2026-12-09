@@ -10,6 +10,7 @@ export const es: Dictionary = {
       home: "Inicio",
       windows: "Ventanas de impacto",
       doors: "Puertas de impacto",
+      financing: "Financiamiento",
       areas: "Áreas de servicio",
       about: "Nosotros",
       contact: "Contacto",
@@ -27,10 +28,12 @@ export const es: Dictionary = {
       learnMore: "Más información",
       explore: "Explorar",
       viewAll: "Ver todo",
+      payments: "Ver pagos mensuales",
+      financingOptions: "Ver mis opciones",
     },
     announcement: {
-      text: "La temporada de huracanes va del 1 de junio al 30 de noviembre.",
-      link: estimateCta,
+      text: "Financiamiento disponible —",
+      link: "mira tus opciones en 2 minutos",
     },
     footer: {
       tagline: "Ventanas y puertas de impacto, instaladas en todo el suroeste de Florida.",
@@ -76,6 +79,11 @@ export const es: Dictionary = {
       title: "Estimado gratis",
       description:
         "Solicita un estimado gratis en casa para ventanas y puertas de impacto en cualquier parte del suroeste de Florida.",
+    },
+    financing: {
+      title: "Financiamiento",
+      description:
+        "Paga tus ventanas y puertas de impacto mes a mes con Hearth: una sola solicitud, más de 15 prestamistas, proyectos de $1,000 a $250,000. Ver tus opciones no afecta tu crédito.",
     },
     privacy: {
       title: "Política de privacidad",
@@ -207,6 +215,14 @@ export const es: Dictionary = {
         {
           q: "¿Todavía necesitaré paneles anticiclónicos?",
           a: "No. Las ventanas y puertas de impacto bien instaladas ofrecen la protección por sí solas, así que esas aberturas ya no necesitan paneles.",
+        },
+        {
+          q: "¿Ofrecen financiamiento?",
+          a: "Sí, a través de nuestro socio Hearth: con una sola solicitud te conecta con más de 15 prestamistas, para proyectos de $1,000 a $250,000 y puntajes de crédito desde 550. Financiamiento sujeto a aprobación de crédito; Hearth no es un prestamista, y las tasas y condiciones varían.",
+        },
+        {
+          q: "¿Afecta mi crédito ver las opciones?",
+          a: "No. La precalificación toma unos 2 minutos y es una consulta suave, así que no afecta tu puntaje de crédito.",
         },
       ],
     },
@@ -363,6 +379,88 @@ export const es: Dictionary = {
     },
   },
 
+  financing: {
+    hero: {
+      label: "Financiamiento",
+      title: "Protege tu hogar hoy.\nPágalo mes a mes.",
+      subtitle:
+        "Ya no tienes que pagar todo el proyecto de una vez. Mira tus opciones de financiamiento en 2 minutos, desde tu celular, sin afectar tu crédito.",
+    },
+    stats: [
+      { stat: "$250K", label: "proyectos desde $1,000 hasta $250,000" },
+      { stat: "550", label: "puntajes de crédito desde 550" },
+      { stat: "2 min", label: "para ver tus opciones" },
+      { stat: "15+", label: "prestamistas, una sola solicitud" },
+    ],
+    options: {
+      title: "Tres formas de pagar.",
+      body: "Ofrecemos las tres. Según tu crédito y tu proyecto, te ayudamos a escoger la que más te conviene.",
+      items: [
+        { name: "Préstamo personal", body: "Cuotas mensuales fijas. No usa tu casa como garantía y no hay multa por pagar antes." },
+        { name: "Tarjeta al 0% de interés", body: "Para clientes que califiquen: un periodo promocional sin intereses." },
+        { name: "Préstamo sobre tu casa", body: "Para proyectos grandes, usando el valor de tu vivienda (HELOC)." },
+      ],
+    },
+    calculator: {
+      title: "Calcula tu pago mensual.",
+      body: "La calculadora de Hearth muestra pagos solo como ejemplo. Tu tasa y tu pago reales dependen de tu crédito y de la aprobación del prestamista.",
+      frameTitle: "Calculadora de pagos mensuales",
+    },
+    steps: {
+      title: "Cómo funciona.",
+      items: [
+        { title: "Llena tus datos", body: "Toca “Ver mis opciones” y completa el formulario corto de Hearth desde tu celular." },
+        { title: "Mira tus ofertas en minutos", body: "La precalificación es una consulta suave: no afecta tu puntaje de crédito." },
+        { title: "Elige la tuya", body: "Escoge la oferta que te convenga y apartamos tu fecha de instalación." },
+      ],
+    },
+    benefits: {
+      title: "¿Por qué esperar?",
+      items: [
+        { stat: "30 días", label: "Tu precio, congelado", body: "Tu precio congelado por 30 días." },
+        { stat: "Sin multa", label: "Paga antes cuando quieras", body: "No hay penalidad por pagar el préstamo antes de tiempo." },
+        { stat: "1–5 días", label: "Fondos rápidos", body: "Una vez aprobado, el dinero suele estar disponible en 1 a 5 días hábiles." },
+      ],
+    },
+    faq: {
+      title: "Preguntas sobre financiamiento.",
+      items: [
+        {
+          q: "¿Afecta mi crédito ver las opciones?",
+          a: "No. La precalificación es una consulta suave, así que no afecta tu puntaje de crédito.",
+        },
+        {
+          q: "¿Quién presta el dinero?",
+          a: "Hearth te conecta con más de 15 prestamistas con una sola solicitud; el prestamista es quien aprueba. Hearth no es un prestamista y Elite W&D Installers LLC no otorga préstamos.",
+        },
+        {
+          q: "¿Hay multa si pago antes?",
+          a: "No. No hay penalidad por pagar antes de tiempo.",
+        },
+        {
+          q: "¿Qué puntaje de crédito necesito?",
+          a: "Los prestamistas de Hearth consideran puntajes de crédito desde 550. Tus opciones y tu tasa dependen de tu crédito y del prestamista.",
+        },
+        {
+          q: "¿Qué tasas hay?",
+          a: "Tasas desde 7.9% APR para clientes que califican. Tu tasa real depende de tu crédito y del prestamista.",
+        },
+        {
+          q: "¿Qué tan rápido está el dinero?",
+          a: "Una vez aprobado y aceptada una oferta, el dinero suele estar disponible en 1 a 5 días hábiles.",
+        },
+      ],
+    },
+    cta: {
+      title: "¿Listo para ver tus opciones?",
+      body: "Toma unos 2 minutos y no afecta tu crédito.",
+    },
+    legal:
+      "Financiamiento sujeto a aprobación de crédito. Hearth es una empresa de tecnología, no un prestamista; conecta a los propietarios con sus prestamistas asociados. Tasas desde 7.9% APR para clientes que califican; las tasas, plazos y productos varían según el crédito y el prestamista. Elite W&D Installers LLC no otorga préstamos.",
+    newTab: "(abre el sitio de Hearth en otra pestaña)",
+    bannerAlt: "Elite W&D Installers ahora es socio de Hearth: tus ventanas nuevas, pagos mensuales. Ver opciones de financiamiento.",
+  },
+
   contact: {
     hero: {
       label: "Estimado gratis",
@@ -408,6 +506,14 @@ export const es: Dictionary = {
       submit: "Solicitar mi estimado",
       sending: "Enviando…",
       success: "Gracias. Recibimos tu solicitud y te contactaremos pronto.",
+      successFinancing: "Mientras te llamamos, mira tus opciones de pago:",
+      financing: "¿Te interesa pagar en cuotas?",
+      financingOptions: {
+        yes: "Sí",
+        no: "No",
+        maybe: "Tal vez",
+      },
+      optional: "(opcional)",
       notConnected: "Las solicitudes en línea están casi listas. Por ahora, llámanos y agendamos tu estimado de inmediato:",
       error: "Algo salió mal. Inténtalo de nuevo o llámanos:",
       errors: {
@@ -431,14 +537,14 @@ export const es: Dictionary = {
   privacy: {
     label: "Legal",
     title: "Política de privacidad",
-    updated: "Última actualización: 17 de octubre de 2026",
+    updated: "Última actualización: 8 de diciembre de 2026",
     intro:
       "Esta política explica qué información recopila Elite W&D Installers LLC (\"nosotros\") cuando visitas elitewdi.com o nos contactas, cómo la usamos y qué opciones tienes.",
     sections: [
       {
         title: "Información que recopilamos",
         body: [
-          "Información que nos das: cuando solicitas un estimado o nos contactas, recopilamos tu nombre, teléfono, correo electrónico, ciudad, detalles del proyecto (tipo de proyecto, tipo de propiedad, plazo, número aproximado de aberturas) y cualquier mensaje que incluyas.",
+          "Información que nos das: cuando solicitas un estimado o nos contactas, recopilamos tu nombre, teléfono, correo electrónico, ciudad, detalles del proyecto (tipo de proyecto, tipo de propiedad, plazo, número aproximado de aberturas), si te interesa pagar en cuotas y cualquier mensaje que incluyas.",
           "Información que se recopila automáticamente: cuando navegas por el sitio, nosotros y nuestros socios recopilamos las páginas que visitas, los botones que tocas (por ejemplo, el botón de llamar), el tipo de navegador y dispositivo, la dirección IP y tu ubicación aproximada, mediante cookies y tecnologías similares.",
         ],
       },
@@ -469,6 +575,7 @@ export const es: Dictionary = {
         body: [
           "No vendemos tu información personal. Solo la compartimos con proveedores que nos ayudan a operar la empresa, y únicamente en la medida necesaria para que lo hagan:",
           "GoHighLevel, nuestro sistema de gestión de clientes, que guarda las solicitudes de estimado y avisa a nuestro equipo. Netlify, que aloja este sitio web. Meta, para la medición de publicidad descrita arriba.",
+          "Hearth, nuestro socio de financiamiento: si usas la calculadora de pagos o el enlace de financiamiento de nuestro sitio, la información que escribes va directamente a Hearth y a sus prestamistas asociados, y se rige por la política de privacidad de Hearth. Elite W&D Installers LLC no otorga préstamos.",
           "También podemos divulgar información si la ley lo exige o para proteger nuestros derechos, a nuestros clientes o al público.",
         ],
       },

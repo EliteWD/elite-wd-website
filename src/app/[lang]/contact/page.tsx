@@ -8,6 +8,7 @@ import { pageMetadata } from "@/lib/seo";
 import { MediaHero, Section } from "@/components/sections/Sections";
 import { EstimateForm } from "@/components/forms/EstimateForm";
 import { ButtonLink } from "@/components/ui/Button";
+import { HearthBanner } from "@/components/financing/Financing";
 import styles from "./contact.module.css";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/contact">): Promise<Metadata> {
@@ -17,7 +18,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/contact">)
 
 export default async function ContactPage({ params }: PageProps<"/[lang]/contact">) {
   const lang = (await params).lang as Locale;
-  const { contact: t, common, alt } = getDictionary(lang);
+  const { contact: t, common, alt, financing } = getDictionary(lang);
   const counties = site.serviceAreas.map((area) => area.county).join(" · ");
 
   return (
@@ -40,6 +41,7 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
               endpoint={site.formEndpoint}
               phone={site.contact.phone}
               phoneHref={site.contact.phoneHref}
+              financingCta={{ label: common.cta.financingOptions, newTab: financing.newTab }}
             />
           </div>
 
@@ -76,6 +78,9 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
               </ButtonLink>
             )}
           </aside>
+        </div>
+        <div className={styles.banner}>
+          <HearthBanner lang={lang} alt={financing.bannerAlt} legal={financing.legal} />
         </div>
       </Section>
     </>

@@ -34,6 +34,7 @@ export function Footer({ lang, common }: { lang: Locale; common: Dictionary["com
             <ul className={styles.footerList}>
               <li><Link href={href(lang, "windows")}>{nav.windows}</Link></li>
               <li><Link href={href(lang, "doors")}>{nav.doors}</Link></li>
+              <li><Link href={href(lang, "financing")}>{nav.financing}</Link></li>
               <li><Link href={href(lang, "contact")}>{common.cta.estimate}</Link></li>
             </ul>
           </div>
