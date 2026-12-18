@@ -42,6 +42,12 @@ import countyLee from "../../public/images/county-lee.jpg";
 import countyCollier from "../../public/images/county-collier.jpg";
 import countyCharlotte from "../../public/images/county-charlotte.jpg";
 
+/* Manufacturer logos, white for the dark stage (Sesion de Claude/fabricantes-web). */
+import brandMrGlass from "../../public/images/brands/mrglass.png";
+import brandEco from "../../public/images/brands/eco.png";
+import brandEsr from "../../public/images/brands/esr.png";
+import brandEmc from "../../public/images/brands/emc.png";
+
 export const images = {
   styleSingleHung,
   styleHorizontalRoller,
@@ -80,6 +86,14 @@ export const images = {
   countyCollier,
   countyCharlotte,
 };
+
+/** Manufacturers we install. height = logo height in px on desktop, balanced by eye. */
+export const brands = [
+  { name: "Mr.Glass", logo: brandMrGlass, height: 62, city: "Medley, FL" },
+  { name: "ECO Window Systems", logo: brandEco, height: 66, city: "Medley, FL" },
+  { name: "ESR Impact System", logo: brandEsr, height: 46, city: "Miami, FL" },
+  { name: "EMC Windows & Doors", logo: brandEmc, height: 58, city: "Miami, FL" },
+];
 
 /** Elite × Hearth partner banners (Marca/Hearth Partner), legal line included in the art. */
 export const hearthBanner = { en: hearthBannerEn, es: hearthBannerEs };

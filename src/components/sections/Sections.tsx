@@ -260,6 +260,32 @@ export function ProductCards({
   );
 }
 
+/** Logo wall of the manufacturers we install. */
+export function BrandWall({
+  items,
+  note,
+}: {
+  items: { name: string; logo: StaticImageData; height: number; city: string }[];
+  note: string;
+}) {
+  return (
+    <ul className={s.brands}>
+      {items.map((item, i) => (
+        <li key={item.name} className={s.brand} data-reveal style={stagger(i)}>
+          <div className={s.brandLogo} style={{ "--logo-h": `${item.height}px` } as CSSProperties}>
+            <Image src={item.logo} alt={item.name} sizes="240px" />
+          </div>
+          <p className={`t-small ${s.brandNote}`}>
+            {note}
+            <br />
+            {item.city}
+          </p>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 /** Upgrade Comparison Panel with a Pale Comparison Card table inside. */
 export function ComparisonPanel({
   title,

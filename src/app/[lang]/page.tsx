@@ -8,6 +8,7 @@ import { href, type Locale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
 import { ButtonLink } from "@/components/ui/Button";
 import {
+  BrandWall,
   ComparisonPanel,
   CtaBand,
   Faq,
@@ -25,7 +26,7 @@ import {
 } from "@/components/sections/Sections";
 import { GoogleReviews } from "@/components/sections/GoogleReviews";
 import { HeroVideo } from "@/components/visuals/HeroVideo";
-import { heroVideo, images } from "@/content/images";
+import { brands, heroVideo, images } from "@/content/images";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]">): Promise<Metadata> {
   const lang = (await params).lang as Locale;
@@ -115,6 +116,11 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             },
           ]}
         />
+      </Section>
+
+      <Section surface="obsidian" labelledBy="brands-title">
+        <SectionHeader id="brands-title" title={home.brands.title} body={home.brands.body} center />
+        <BrandWall items={brands} note={home.brands.note} />
       </Section>
 
       <Section surface="obsidian" tight>

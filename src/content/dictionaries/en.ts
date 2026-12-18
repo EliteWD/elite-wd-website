@@ -158,6 +158,11 @@ export const en = {
         body: "Sliding glass, French and front entry doors with impact-rated glass and hardware.",
       },
     },
+    brands: {
+      title: "Manufacturers we work with.",
+      body: "We install impact windows and doors from South Florida manufacturers, approved under the Florida Building Code.",
+      note: "Impact windows & doors",
+    },
     comparison: {
       title: "Impact Windows or Hurricane Panels?",
       subtitle:

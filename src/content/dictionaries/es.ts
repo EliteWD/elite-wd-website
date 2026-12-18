@@ -160,6 +160,11 @@ export const es: Dictionary = {
         body: "Puertas corredizas, francesas y de entrada con vidrio y herrajes resistentes a impacto.",
       },
     },
+    brands: {
+      title: "Fabricantes con los que trabajamos.",
+      body: "Instalamos ventanas y puertas de impacto de fabricantes del sur de Florida, aprobadas por el Código de Construcción de Florida.",
+      note: "Ventanas y puertas de impacto",
+    },
     comparison: {
       title: "¿Ventanas de impacto o paneles anticiclónicos?",
       subtitle:
