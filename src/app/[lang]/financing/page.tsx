@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { getDictionary } from "@/content/dictionaries";
 import { images } from "@/content/images";
+import { IconBolt, IconCalendar, IconCheckCircle } from "@/components/ui/Icons";
 import { site } from "@/content/site";
 import { href, type Locale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
@@ -44,7 +45,7 @@ export default async function FinancingPage({ params }: PageProps<"/[lang]/finan
         label={t.hero.label}
         title={t.hero.title}
         subtitle={t.hero.subtitle}
-        media={<Image src={images.homeExterior} alt={alt.homeExterior} fill priority sizes="(max-width: 733px) 180vw, 100vw" placeholder="blur" />}
+        media={<Image src={images.financingHero} alt={alt.financingHero} fill priority sizes="(max-width: 733px) 180vw, 100vw" placeholder="blur" />}
         actions={
           <>
             <HearthApplyButton {...apply} />
@@ -61,7 +62,18 @@ export default async function FinancingPage({ params }: PageProps<"/[lang]/finan
 
       <Section surface="carbon" labelledBy="options-title">
         <SectionHeader id="options-title" title={t.options.title} body={t.options.body} center />
-        <OptionGrid items={t.options.items} numbered />
+        {/* Photos follow the dictionary order: personal loan, 0% card, home equity. */}
+        <OptionGrid
+          items={t.options.items.map((item, i) => ({
+            ...item,
+            image: [
+              { src: images.financingPersonalLoan, alt: alt.financingPersonalLoan },
+              { src: images.financingCard, alt: alt.financingCard },
+              { src: images.financingHeloc, alt: alt.financingHeloc },
+            ][i],
+          }))}
+          numbered
+        />
       </Section>
 
       <Section surface="obsidian" id="calculator" labelledBy="calculator-title">
@@ -86,7 +98,13 @@ export default async function FinancingPage({ params }: PageProps<"/[lang]/finan
 
       <Section surface="obsidian" labelledBy="benefits-title">
         <SectionHeader id="benefits-title" title={t.benefits.title} />
-        <FeatureTiles items={t.benefits.items} />
+        {/* Icons follow the dictionary order: price locked, no penalty, fast funding. */}
+        <FeatureTiles
+          items={t.benefits.items.map((item, i) => ({
+            ...item,
+            icon: [<IconCalendar key="calendar" />, <IconCheckCircle key="check" />, <IconBolt key="bolt" />][i],
+          }))}
+        />
       </Section>
 
       <Section surface="carbon" labelledBy="faq-title">

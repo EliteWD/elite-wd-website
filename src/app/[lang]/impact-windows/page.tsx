@@ -96,7 +96,17 @@ export default async function WindowsPage({ params }: PageProps<"/[lang]/impact-
 
       <Section surface="obsidian" id="frames" labelledBy="frames-title">
         <SectionHeader id="frames-title" title={t.frames.title} />
-        <OptionGrid items={t.frames.items} columns={2} />
+        {/* Photos follow the dictionary order: aluminum, vinyl. */}
+        <OptionGrid
+          items={t.frames.items.map((item, i) => ({
+            ...item,
+            image: [
+              { src: images.frameAluminum, alt: alt.frameAluminum },
+              { src: images.frameVinyl, alt: alt.frameVinyl },
+            ][i],
+          }))}
+          columns={2}
+        />
         <Note>{t.frames.note}</Note>
       </Section>
 

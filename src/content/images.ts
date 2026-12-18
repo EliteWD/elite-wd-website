@@ -24,6 +24,23 @@ import styleSingleHung from "../../public/images/style-single-hung.jpg";
 import styleHorizontalRoller from "../../public/images/style-horizontal-roller.jpg";
 import stylePicture from "../../public/images/style-picture.jpg";
 import styleCustomShape from "../../public/images/style-custom-shape.jpg";
+import financingHero from "../../public/images/financing-hero.jpg";
+import doorSlidingStyle from "../../public/images/door-sliding-style.jpg";
+import featureImpact from "../../public/images/feature-impact.jpg";
+import featureUv from "../../public/images/feature-uv.jpg";
+import featureStormReady from "../../public/images/feature-storm-ready.jpg";
+import featureQuiet from "../../public/images/feature-quiet.jpg";
+import featureLowE from "../../public/images/feature-low-e.jpg";
+import doorMultipointLock from "../../public/images/door-multipoint-lock.jpg";
+import doorThreshold from "../../public/images/door-threshold.jpg";
+import frameAluminum from "../../public/images/frame-aluminum.jpg";
+import frameVinyl from "../../public/images/frame-vinyl.jpg";
+import financingPersonalLoan from "../../public/images/financing-personal-loan.jpg";
+import financingCard from "../../public/images/financing-card.jpg";
+import financingHeloc from "../../public/images/financing-heloc.jpg";
+import countyLee from "../../public/images/county-lee.jpg";
+import countyCollier from "../../public/images/county-collier.jpg";
+import countyCharlotte from "../../public/images/county-charlotte.jpg";
 
 export const images = {
   styleSingleHung,
@@ -45,6 +62,23 @@ export const images = {
   installHands,
   aerial,
   frontElevation,
+  financingHero,
+  doorSlidingStyle,
+  featureImpact,
+  featureUv,
+  featureStormReady,
+  featureQuiet,
+  featureLowE,
+  doorMultipointLock,
+  doorThreshold,
+  frameAluminum,
+  frameVinyl,
+  financingPersonalLoan,
+  financingCard,
+  financingHeloc,
+  countyLee,
+  countyCollier,
+  countyCharlotte,
 };
 
 /** Elite × Hearth partner banners (Marca/Hearth Partner), legal line included in the art. */

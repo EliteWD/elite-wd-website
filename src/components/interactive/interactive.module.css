@@ -244,3 +244,121 @@
 .checkerCta {
   margin-top: 16px;
 }
+
+/* Service-area explorer: checker beside a map of Southwest Florida. */
+.explorer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+}
+
+.explorerChecker .checker {
+  text-align: left;
+}
+
+.map {
+  margin: 0;
+  width: 100%;
+  max-width: 500px;
+  justify-self: center;
+}
+
+.map svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.mapOther {
+  fill: #121214;
+  stroke: var(--color-keyline);
+  stroke-width: 1;
+}
+
+.mapServed {
+  fill: var(--color-steel);
+  stroke: var(--color-porcelain);
+  stroke-width: 1.2;
+  transition: fill 0.4s ease;
+}
+
+.mapServed:hover {
+  fill: #3d3d41;
+}
+
+.mapActive,
+.mapActive:hover {
+  fill: rgba(41, 151, 255, 0.4);
+  stroke: var(--color-apple-blue);
+}
+
+.mapCountyLabel {
+  fill: var(--color-ash);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-anchor: middle;
+  pointer-events: none;
+  transition: fill 0.4s ease;
+}
+
+.mapCountyLabelActive {
+  fill: var(--color-white);
+}
+
+.mapDot {
+  fill: var(--color-porcelain);
+  opacity: 0.55;
+}
+
+.mapPinDot {
+  fill: var(--color-apple-blue);
+  stroke: var(--color-white);
+  stroke-width: 2;
+}
+
+.mapPulse {
+  fill: var(--color-apple-blue);
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mapPulse 1.8s ease-out infinite;
+}
+
+.mapCityLabel {
+  fill: var(--color-white);
+  font-size: 17px;
+  font-weight: 600;
+  paint-order: stroke;
+  stroke: rgba(0, 0, 0, 0.75);
+  stroke-width: 4px;
+}
+
+@keyframes mapPulse {
+  0% {
+    opacity: 0.55;
+    transform: scale(0.4);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mapPulse {
+    animation: none;
+    opacity: 0.25;
+  }
+}
+
+@media (max-width: 833px) {
+  .explorer {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .explorerChecker .checker {
+    text-align: center;
+  }
+}

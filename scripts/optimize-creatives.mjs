@@ -5,6 +5,7 @@
  */
 import sharp from "sharp";
 import { mkdir } from "node:fs/promises";
+import { existsSync } from "node:fs";
 
 const images = [
   "master-d",
@@ -26,13 +27,40 @@ const images = [
   "style-horizontal-roller",
   "style-picture",
   "style-custom-shape",
+  // 2026-12-17 — missing-photo pass (Higgsfield Nano Banana Pro, home-exterior as reference)
+  "financing-hero",
+  "door-sliding-style",
+  "feature-impact",
+  "feature-uv",
+  "feature-storm-ready",
+  "feature-quiet",
+  "feature-low-e",
+  "door-multipoint-lock",
+  "door-threshold",
+  "frame-aluminum",
+  "frame-vinyl",
+  "financing-personal-loan",
+  "financing-card",
+  "financing-heloc",
+  // Real county photos: Lee = Unsplash p2UZu5Fq7pE (Martin Zangerl), Collier = Unsplash 4gvvyrGvJFA (Bailey Rapp),
+  // Charlotte = Wikimedia Commons, Isles Yacht Club, CC BY 2.0 (credited on the page); county-charlotte.jpg is a
+  // warm color grade of county-charlotte-original.jpg so it sits with the other two.
+  "county-lee",
+  "county-collier",
+  "county-charlotte",
 ];
 
 await mkdir("public/images", { recursive: true });
 for (const name of images) {
   const renamed = { "master-d": "home-exterior", "install-hands-v2a": "install-hands" };
   const out = renamed[name] ?? name;
-  const info = await sharp(`creative-source/${name}.png`)
+  // Real photos (stock / Commons) come as .jpg; generated originals as .png.
+  const src = [`creative-source/${name}.png`, `creative-source/${name}.jpg`].find((p) => existsSync(p));
+  if (!src) {
+    console.log(`skip ${name} (original not on this machine)`);
+    continue;
+  }
+  const info = await sharp(src)
     .resize({ width: 2400, withoutEnlargement: true })
     .jpeg({ quality: 84, mozjpeg: true, progressive: true })
     .toFile(`public/images/${out}.jpg`);
@@ -40,7 +68,9 @@ for (const name of images) {
 }
 
 // Hero poster = the video's own first frame, so playback starts without a jump.
+if (existsSync("creative-source/hero-first-frame.jpg")) {
 const poster = await sharp("creative-source/hero-first-frame.jpg")
   .jpeg({ quality: 86, mozjpeg: true, progressive: true })
   .toFile("public/images/hero-poster.jpg");
 console.log(`hero-poster.jpg  ${poster.width}x${poster.height}`);
+}

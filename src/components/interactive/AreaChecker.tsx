@@ -22,12 +22,15 @@ export function AreaChecker({
   contactHref,
   phone,
   phoneHref,
+  onResult,
 }: {
   t: Dictionary["areas"]["checker"];
   cities: string[];
   contactHref: string;
   phone: string;
   phoneHref: string;
+  /** Called with the matched city, or null when there is no match. */
+  onResult?: (city: string | null) => void;
 }) {
   const inputId = useId();
   const listId = useId();
@@ -38,10 +41,12 @@ export function AreaChecker({
     const raw = String(new FormData(event.currentTarget).get("city") ?? "").trim();
     if (!raw) {
       setResult({ kind: "empty" });
+      onResult?.(null);
       return;
     }
     const match = cities.find((city) => normalize(city) === normalize(raw));
     setResult(match ? { kind: "yes", city: match } : { kind: "no", city: raw });
+    onResult?.(match ?? null);
   }
 
   return (

@@ -215,7 +215,7 @@ export function MediaFrame({
   );
 }
 
-export type Tile = { stat: string; label: string; body: string; visual?: ReactNode; wide?: boolean };
+export type Tile = { stat: string; label: string; body: string; visual?: ReactNode; icon?: ReactNode; wide?: boolean };
 
 /** Grid of Feature Metric Tiles. */
 export function FeatureTiles({ items }: { items: Tile[] }) {
@@ -224,6 +224,11 @@ export function FeatureTiles({ items }: { items: Tile[] }) {
       {items.map((item, i) => (
         <li key={item.stat} className={`${s.tile} ${item.wide ? s.tileWide : ""}`} data-reveal style={stagger(i)}>
           {item.visual && <div className={s.tileVisual}>{item.visual}</div>}
+          {item.icon && (
+            <span className={s.tileIcon} aria-hidden="true">
+              {item.icon}
+            </span>
+          )}
           <p className={`t-feature-stat ${s.tileStat}`}>{item.stat}</p>
           <p className={`t-body ${s.tileLabel}`}>{item.label}</p>
           <p className={`t-small ${s.tileBody}`}>{item.body}</p>
@@ -314,9 +319,15 @@ export function ProcessSteps({ steps }: { steps: { title: string; body: string }
 
 export function ServiceAreas({
   areas,
+  photos,
+  credit,
   footer,
 }: {
   areas: { county: string; cities: string[] }[];
+  /** Optional photo per county, keyed by county name. */
+  photos?: Record<string, { src: StaticImageData; alt: string }>;
+  /** Attribution line for photos whose license requires it. */
+  credit?: { text: string; href: string };
   footer?: ReactNode;
 }) {
   return (
@@ -324,6 +335,15 @@ export function ServiceAreas({
       <div className={s.counties}>
         {areas.map((area, i) => (
           <div key={area.county} className={s.county} data-reveal style={stagger(i)}>
+            {photos?.[area.county] && (
+              <Photo
+                src={photos[area.county].src}
+                alt={photos[area.county].alt}
+                ratio="16 / 9"
+                className={s.countyPhoto}
+                sizes="(max-width: 833px) 90vw, 30vw"
+              />
+            )}
             <h3 className="t-product-label">{area.county}</h3>
             <ul className={s.chips}>
               {area.cities.map((city) => (
@@ -336,6 +356,13 @@ export function ServiceAreas({
         ))}
       </div>
       {footer && <div className={s.areasFooter}>{footer}</div>}
+      {credit && (
+        <p className={`t-caption ${s.photoCredit}`}>
+          <a href={credit.href} target="_blank" rel="noopener noreferrer">
+            {credit.text}
+          </a>
+        </p>
+      )}
     </>
   );
 }

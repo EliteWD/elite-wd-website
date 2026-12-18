@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { getDictionary } from "@/content/dictionaries";
 import { images } from "@/content/images";
-import { site, allCities } from "@/content/site";
-import { AreaChecker } from "@/components/interactive/AreaChecker";
+import { site } from "@/content/site";
+import { AreaExplorer } from "@/components/interactive/AreaExplorer";
 import { href, type Locale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
 import { ButtonLink } from "@/components/ui/Button";
@@ -29,9 +29,9 @@ export default async function AreasPage({ params }: PageProps<"/[lang]/service-a
       />
 
       <Section surface="obsidian" tight>
-        <AreaChecker
+        <AreaExplorer
           t={t.checker}
-          cities={allCities}
+          areas={site.serviceAreas}
           contactHref={href(lang, "contact")}
           phone={site.contact.phone}
           phoneHref={site.contact.phoneHref}
@@ -39,6 +39,12 @@ export default async function AreasPage({ params }: PageProps<"/[lang]/service-a
         <div style={{ height: "clamp(48px, 6vw, 72px)" }} aria-hidden="true" />
         <ServiceAreas
           areas={site.serviceAreas}
+          photos={{
+            "Lee County": { src: images.countyLee, alt: alt.countyLee },
+            "Collier County": { src: images.countyCollier, alt: alt.countyCollier },
+            "Charlotte County": { src: images.countyCharlotte, alt: alt.countyCharlotte },
+          }}
+          credit={{ text: alt.countyCredit, href: "https://commons.wikimedia.org/wiki/File:Boat_Hop_and_Classic_Car_Show_2016_(30331306432).jpg" }}
           footer={
             <p className="t-body">
               {t.note}{" "}

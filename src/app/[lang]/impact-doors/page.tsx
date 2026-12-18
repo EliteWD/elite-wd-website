@@ -70,7 +70,7 @@ export default async function DoorsPage({ params }: PageProps<"/[lang]/impact-do
           items={t.styles.items.map((item, i) => ({
             ...item,
             image: [
-              { src: images.doorOpen, alt: alt.doorOpen },
+              { src: images.doorSlidingStyle, alt: alt.doorSlidingStyle },
               { src: images.multiSlide, alt: alt.multiSlide },
               { src: images.frenchDoors, alt: alt.frenchDoors },
               { src: images.entryDoor, alt: alt.entryDoor },
@@ -83,7 +83,13 @@ export default async function DoorsPage({ params }: PageProps<"/[lang]/impact-do
 
       <Section surface="carbon" id="details" labelledBy="details-title">
         <SectionHeader id="details-title" title={t.details.title} />
-        <FeatureTiles items={t.details.items} />
+        <FeatureTiles
+          items={t.details.items.map((item, i) => {
+            // Photos follow the dictionary order: multi-point lock, laminated glass, sealing.
+            const photo = [{ src: images.doorMultipointLock, alt: alt.doorMultipointLock }, { src: images.glassMacro, alt: alt.glassMacro }, { src: images.doorThreshold, alt: alt.doorThreshold }][i];
+            return photo ? { ...item, visual: <Photo src={photo.src} alt={photo.alt} sizes="(max-width: 733px) 90vw, 30vw" /> } : item;
+          })}
+        />
       </Section>
 
       <Section surface="carbon" tight>

@@ -70,7 +70,13 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
       <Section surface="carbon" labelledBy="features-title">
         <SectionHeader id="features-title" title={home.features.title} />
-        <FeatureTiles items={home.features.items} />
+        <FeatureTiles
+          items={home.features.items.map((item, i) => {
+            // Photos follow the dictionary order: impact, UV, always ready, quieter, Low-E.
+            const photo = [{ src: images.featureImpact, alt: alt.featureImpact }, { src: images.featureUv, alt: alt.featureUv }, { src: images.featureStormReady, alt: alt.featureStormReady }, { src: images.featureQuiet, alt: alt.featureQuiet }, { src: images.featureLowE, alt: alt.featureLowE }][i];
+            return photo ? { ...item, visual: <Photo src={photo.src} alt={photo.alt} sizes="(max-width: 733px) 90vw, 30vw" /> } : item;
+          })}
+        />
       </Section>
 
       <Section surface="obsidian" labelledBy="products-title">
@@ -145,6 +151,12 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         <SectionHeader id="areas-title" title={home.areas.title} body={home.areas.body} center />
         <ServiceAreas
           areas={site.serviceAreas}
+          photos={{
+            "Lee County": { src: images.countyLee, alt: alt.countyLee },
+            "Collier County": { src: images.countyCollier, alt: alt.countyCollier },
+            "Charlotte County": { src: images.countyCharlotte, alt: alt.countyCharlotte },
+          }}
+          credit={{ text: alt.countyCredit, href: "https://commons.wikimedia.org/wiki/File:Boat_Hop_and_Classic_Car_Show_2016_(30331306432).jpg" }}
           footer={
             <Link href={href(lang, "areas")} className="link link-arrow">
               {common.cta.viewAll}

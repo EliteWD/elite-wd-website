@@ -356,6 +356,19 @@
   max-width: 260px;
 }
 
+.tileIcon {
+  display: block;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 20px;
+  color: var(--color-porcelain);
+}
+
+.tileIcon svg {
+  width: 100%;
+  height: 100%;
+}
+
 .tileStat {
   color: var(--color-porcelain);
   margin-top: auto;
@@ -580,6 +593,10 @@
   padding: clamp(24px, 3vw, 40px);
 }
 
+.countyPhoto {
+  margin-bottom: 24px;
+}
+
 .county h3 {
   color: var(--color-porcelain);
   margin-bottom: 20px;
@@ -600,6 +617,16 @@
   font-size: 14px;
   line-height: 18px;
   letter-spacing: -0.224px;
+}
+
+.photoCredit {
+  margin-top: 24px;
+  text-align: center;
+  color: var(--color-slate);
+}
+
+.photoCredit a {
+  color: inherit;
 }
 
 .areasFooter {
